@@ -1,0 +1,10 @@
+description: "Affine types for Swift — signed displacement, cross-domain ratios, and the typed-offset surface for the cardinal/ordinal/affine trichotomy."
+topics:
+  - primitives
+  - affine
+  - type-safety
+  - data-structures
+homepage: "https://rule.codes"
+readme:
+  family: E
+layer: atoms
