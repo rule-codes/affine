@@ -23,7 +23,7 @@ extension Affine {
 }
 
 #if Tagged
-    @_exported public import Tagged
+    public import Tagged
 
     extension Affine {
 
@@ -43,7 +43,7 @@ extension Affine {
 #endif
 
 #if Vector
-    @_exported public import Vector
+    public import Vector
 
     extension Affine {
 
