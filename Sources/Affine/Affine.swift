@@ -62,7 +62,8 @@ extension Affine {
                     let source = coordinates(value)
                     let delta = components(offset)
                     let result: InlineArray<N, PositionScalar> = try InlineArray {
-                        (index: Int) throws(Failure) in try translating(source[index], delta[index])
+                        (index: Int) throws(Failure) in
+                        try translating(source.components[index], delta.components[index])
                     }
                     return point(Vector(result))
                 },
@@ -70,7 +71,8 @@ extension Affine {
                     let lhs = coordinates(start)
                     let rhs = coordinates(end)
                     let result: InlineArray<N, DisplacementScalar> = try InlineArray {
-                        (index: Int) throws(Failure) in try subtracting(lhs[index], rhs[index])
+                        (index: Int) throws(Failure) in
+                        try subtracting(lhs.components[index], rhs.components[index])
                     }
                     return displacement(Vector(result))
                 }
