@@ -31,10 +31,10 @@ extension Affine {
             _ tag: Tag.Type = Tag.self
         ) -> Affine<Tagged<Tag, Point>, Displacement, Failure> {
             .init(
-                translating: { (point, offset) throws(Failure) in
+                translating: { point, offset throws(Failure) in
                     Tagged(_unchecked: try self.translated(point.underlying, by: offset))
                 },
-                displacement: { (start, end) throws(Failure) in
+                displacement: { start, end throws(Failure) in
                     try self.displacement(from: start.underlying, to: end.underlying)
                 }
             )
@@ -58,7 +58,7 @@ extension Affine {
                 @escaping (PositionScalar, PositionScalar) throws(Failure) -> DisplacementScalar
         ) -> Self {
             Self(
-                translating: { (value, offset) throws(Failure) in
+                translating: { value, offset throws(Failure) in
                     let source = coordinates(value)
                     let delta = components(offset)
                     let result: InlineArray<N, PositionScalar> = try InlineArray {
@@ -67,7 +67,7 @@ extension Affine {
                     }
                     return point(Vector(result))
                 },
-                displacement: { (start, end) throws(Failure) in
+                displacement: { start, end throws(Failure) in
                     let lhs = coordinates(start)
                     let rhs = coordinates(end)
                     let result: InlineArray<N, DisplacementScalar> = try InlineArray {

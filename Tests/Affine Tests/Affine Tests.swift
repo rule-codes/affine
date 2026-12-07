@@ -106,7 +106,7 @@ extension `Affine Tests` {
 
         @Test func `Translation propagates its exact failure without invoking displacement`() {
             let relation = Affine<Int, Int, Failure>(
-                translating: { (_, delta) throws(Failure) in throw .translation(delta) },
+                translating: { _, delta throws(Failure) in throw .translation(delta) },
                 displacement: { _, _ in
                     Issue.record("Translation must not invoke the displacement closure")
                     return 0
@@ -126,7 +126,7 @@ extension `Affine Tests` {
                     Issue.record("Displacement must not invoke the translation closure")
                     return 0
                 },
-                displacement: { (start, end) throws(Failure) in throw .displacement(start, end) }
+                displacement: { start, end throws(Failure) in throw .displacement(start, end) }
             )
             do throws(Failure) {
                 _ = try relation.displacement(from: 7, to: 10)
@@ -138,12 +138,12 @@ extension `Affine Tests` {
 
         @Test func `Checked operations retain successful values`() throws {
             let relation = Affine<Int, Int, Failure>(
-                translating: { (point, delta) throws(Failure) in
+                translating: { point, delta throws(Failure) in
                     let result = point.addingReportingOverflow(delta)
                     guard !result.overflow else { throw .translation(delta) }
                     return result.partialValue
                 },
-                displacement: { (start, end) throws(Failure) in
+                displacement: { start, end throws(Failure) in
                     let result = end.subtractingReportingOverflow(start)
                     guard !result.overflow else { throw .displacement(start, end) }
                     return result.partialValue

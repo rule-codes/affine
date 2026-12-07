@@ -43,7 +43,7 @@ extension `Affine Representations Tests` {
                     point: { $0 },
                     components: { $0 },
                     displacement: { $0 },
-                    translating: { (position, delta) throws(Failure) in
+                    translating: { position, delta throws(Failure) in
                         let sum = Int128(position).addingReportingOverflow(delta)
                         guard !sum.overflow, let result = Int64(exactly: sum.partialValue) else {
                             throw .overflow
