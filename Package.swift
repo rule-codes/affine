@@ -23,9 +23,8 @@ let package = Package(
                 .product(name: "Vector", package: "vector"),
             ]
         ),
-        .testTarget(name: "Affine Tests", dependencies: [.target(name: "Affine")]),
         .testTarget(
-            name: "Affine Representations Tests",
+            name: "Affine Tests",
             dependencies: [
                 .target(name: "Affine"),
                 .product(name: "Tagged", package: "tagged"),
