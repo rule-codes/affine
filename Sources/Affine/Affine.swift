@@ -47,6 +47,7 @@ extension Affine {
 
     extension Affine {
 
+        @inlinable
         public static func componentwise<let N: Int, PositionScalar, DisplacementScalar>(
             coordinates: @escaping (Point) -> Vector<N, PositionScalar>,
             point: @escaping (Vector<N, PositionScalar>) -> Point,
@@ -57,24 +58,23 @@ extension Affine {
             subtracting:
                 @escaping (PositionScalar, PositionScalar) throws(Failure) -> DisplacementScalar
         ) -> Self {
-            Self(
-                translating: { value, offset throws(Failure) in
-                    let source = coordinates(value)
-                    let delta = components(offset)
-                    let result: InlineArray<N, PositionScalar> = try InlineArray {
-                        (index: Int) throws(Failure) in
-                        try translating(source.components[index], delta.components[index])
+            func combined<First, Second, Result>(
+                _ first: Vector<N, First>,
+                _ second: Vector<N, Second>,
+                by combine: (First, Second) throws(Failure) -> Result
+            ) throws(Failure) -> Vector<N, Result> {
+                Vector(
+                    try InlineArray<N, Result> { (index: Int) throws(Failure) in
+                        try combine(first.components[index], second.components[index])
                     }
-                    return point(Vector(result))
+                )
+            }
+            return Self(
+                translating: { value, offset throws(Failure) in
+                    point(try combined(coordinates(value), components(offset), by: translating))
                 },
                 displacement: { start, end throws(Failure) in
-                    let lhs = coordinates(start)
-                    let rhs = coordinates(end)
-                    let result: InlineArray<N, DisplacementScalar> = try InlineArray {
-                        (index: Int) throws(Failure) in
-                        try subtracting(lhs.components[index], rhs.components[index])
-                    }
-                    return displacement(Vector(result))
+                    displacement(try combined(coordinates(start), coordinates(end), by: subtracting))
                 }
             )
         }
