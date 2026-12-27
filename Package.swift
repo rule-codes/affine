@@ -19,16 +19,16 @@ let package = Package(
         .target(
             name: "Affine",
             dependencies: [
-                .product(name: "Tagged", package: "tagged"),
-                .product(name: "Vector", package: "vector"),
+                .product(name: "Tagged", package: "tagged", condition: .when(traits: ["Tagged"])),
+                .product(name: "Vector", package: "vector", condition: .when(traits: ["Vector"])),
             ]
         ),
         .testTarget(
             name: "Affine Tests",
             dependencies: [
                 .target(name: "Affine"),
-                .product(name: "Tagged", package: "tagged"),
-                .product(name: "Vector", package: "vector"),
+                .product(name: "Tagged", package: "tagged", condition: .when(traits: ["Tagged"])),
+                .product(name: "Vector", package: "vector", condition: .when(traits: ["Vector"])),
             ]
         ),
     ],
